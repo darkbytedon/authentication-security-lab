@@ -109,3 +109,87 @@ The investigation demonstrated how weak authentication and session-management pr
 The application was improved through generic authentication errors, password hashing, login rate limiting, session controls, logout functionality, and environment-based secret management.
 
 All seven automated security tests passed, providing evidence that the implemented protections behaved as expected in the local lab.
+
+## 8. Reproducible Authentication Security Assessment
+
+A separate intentionally vulnerable Flask application was created at:
+
+`vulnerable-demo/app.py`
+
+It reproduces the following authentication weaknesses:
+
+- Plaintext password storage.
+- Different login errors for unknown usernames and incorrect passwords.
+- No login rate limiting.
+- A hardcoded Flask development secret.
+
+The existing corrected application remains in `app.py`.
+
+The original Git history contains the completed remediation commit only. The vulnerable demonstration is therefore a separate educational reproduction, not a recovered historical version of the original application.
+
+## 9. Additional Automated Security Testing
+
+Eight additional automated tests were executed using Python unittest.
+
+| Test | Expected behaviour |
+|---|---|
+| Vulnerable plaintext password storage | Plaintext identified |
+| Vulnerable hardcoded secret | Hardcoded value identified |
+| Vulnerable username enumeration | Different errors observed |
+| Vulnerable login rate limiting | Seven attempts accepted without rate limiting |
+| Corrected password hashing | Hash verified successfully |
+| Corrected username enumeration | Identical authentication errors |
+| Corrected rate limiting | Five failures, then HTTP 429 |
+| Corrected session configuration | Expected cookie and lifetime settings |
+
+**Additional assessment result: 8/8 tests passed.**
+
+The captured results are stored in:
+
+`evidence/auth-assessment-tests.txt`
+
+## 10. Combined Automated Test Results
+
+The original authentication regression suite produced seven passing tests.
+
+The additional vulnerable-versus-corrected assessment suite produced eight passing tests.
+
+| Test suite | Result |
+|---|---:|
+| Original authentication tests | 7/7 |
+| Additional assessment tests | 8/8 |
+| Combined | 15/15 |
+
+Evidence files:
+
+- `evidence/auth-original-tests.txt`
+- `evidence/auth-assessment-tests.txt`
+
+These tests verify the specific authentication behaviours exercised. They do not establish that every possible authentication vulnerability has been eliminated.
+
+## 11. Additional Security Limitations
+
+The assessment uses fictional accounts and in-memory user storage.
+
+The corrected application has the following limitations:
+
+- Flask-Limiter uses in-memory rate-limit storage. A shared persistent backend such as Redis is recommended for production.
+- IP-based rate limiting alone does not prevent distributed attacks.
+- The Secure cookie flag is disabled for the local HTTP training environment. Production deployment requires HTTPS and Secure cookies.
+- Flask's default session cookies are signed, not encrypted.
+- Clearing a session cookie does not automatically revoke a previously copied valid cookie.
+- Server-side session storage and revocation are additional production considerations.
+- CSRF protection is not implemented.
+- The Flask development server is not suitable for production deployment.
+
+The test confirms the configured 30-minute session lifetime and selected cookie settings. It does not independently demonstrate session revocation or production-grade CSRF protection.
+
+## 12. Portfolio Assessment Conclusion
+
+The combined investigation demonstrates practical work involving password hashing, authentication error handling, username enumeration, login rate limiting, session management and environment-based secret configuration.
+
+The separate vulnerable demonstration reproduces selected authentication weaknesses, while the corrected application implements the corresponding security controls.
+
+Fifteen automated tests passed across the original regression suite and the additional assessment suite.
+
+This project provides reproducible educational evidence of authentication security investigation and remediation.

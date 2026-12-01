@@ -1,0 +1,15 @@
+/home/dondon/cybersecurity/authentication-security-work/.venv/lib/python3.14/site-packages/flask_limiter/_extension.py:364: UserWarning: Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend.
+  warnings.warn(
+test_remediated_login_prevents_username_enumeration (test_auth_assessment.AuthenticationAssessmentTests.test_remediated_login_prevents_username_enumeration) ... ok
+test_remediated_login_rate_limiting (test_auth_assessment.AuthenticationAssessmentTests.test_remediated_login_rate_limiting) ... ok
+test_remediated_password_hashing_and_secret (test_auth_assessment.AuthenticationAssessmentTests.test_remediated_password_hashing_and_secret) ... ok
+test_remediated_session_cookie_configuration (test_auth_assessment.AuthenticationAssessmentTests.test_remediated_session_cookie_configuration) ... ok
+test_vulnerable_hardcoded_secret (test_auth_assessment.AuthenticationAssessmentTests.test_vulnerable_hardcoded_secret) ... ok
+test_vulnerable_login_has_no_rate_limit (test_auth_assessment.AuthenticationAssessmentTests.test_vulnerable_login_has_no_rate_limit) ... ok
+test_vulnerable_plaintext_password_storage (test_auth_assessment.AuthenticationAssessmentTests.test_vulnerable_plaintext_password_storage) ... ok
+test_vulnerable_username_enumeration (test_auth_assessment.AuthenticationAssessmentTests.test_vulnerable_username_enumeration) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.690s
+
+OK
